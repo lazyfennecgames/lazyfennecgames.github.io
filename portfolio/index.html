@@ -72,6 +72,7 @@ section{padding-top:56px}
 .featured .media{flex:1 1 240px;min-width:0;max-width:300px;align-self:flex-start}
 .phone{border:3px solid var(--ink);border-radius:26px;overflow:hidden;background:#5536D8;aspect-ratio:9/16}
 .phone video,.phone img{width:100%;height:100%;object-fit:cover}
+.phone.fit video{object-fit:contain}
 .featured .body{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:16px}
 .featured h3{margin:0;font-size:clamp(38px,5vw,50px);line-height:1}
 .featured .lead{margin:0;font-size:17px;font-weight:600;color:#F2EEFF}
@@ -94,6 +95,16 @@ section{padding-top:56px}
 .featured.teal + .wide-shot{background:#FFEBDD}
 .featured.orange + .wide-shot{background:#E8F8F4}
 .game-block{margin-top:40px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-top:40px}
+.game{padding:24px;display:flex;flex-direction:column;gap:14px}
+.game.orange{background:var(--orange)}
+.shot{border:3px solid var(--ink);border-radius:22px;overflow:hidden;background:#FFFFFF}
+.shot img{width:100%;height:auto}
+.game h3{margin:0;font-size:36px;line-height:1}
+.game .lead{margin:0;font-size:16px;font-weight:700}
+.list{background:var(--white);border:3px solid var(--ink);border-radius:18px;padding:14px 16px}
+.list ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45}
+
 
 /* world 2 */
 .studio-feature{background:var(--white);padding:24px;display:flex;flex-wrap:wrap;gap:28px}
@@ -145,7 +156,7 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding-bottom:40px;f
 .hero{padding:32px 22px}
 .player{transform:none}
 .deco{display:none}
-.featured,.studio-feature{padding:20px}
+.featured,.game,.studio-feature{padding:20px}
 .featured .media,.studio-feature .media{max-width:none}
 .contact{padding:32px 22px}
 .inventory{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -188,8 +199,8 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding-bottom:40px;f
 </div>
 <div class="stats">
 <div class="stat" style="background:#EDE8FF"><b>7</b><span>GAMES BUILT</span></div>
-<div class="stat" style="background:#DDF6E5"><b>4</b><span>LIVE ON PLAY</span></div>
-<div class="stat" style="background:#FFF0C7"><b>3</b><span>AT TELEFERIC</span></div>
+<div class="stat" style="background:#DDF6E5"><b>3</b><span>LIVE</span></div>
+<div class="stat" style="background:#FFF0C7"><b>1</b><span>IN TESTING</span></div>
 </div>
 <div class="chips"><span>UNITY 6</span><span>C#</span><span>ANDROID</span><span>ADMOB</span></div>
 </div>
@@ -226,7 +237,7 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding-bottom:40px;f
 <div class="game-block">
 <article class="featured pink card">
 <div class="media">
-<div class="phone"><video src="assets/jellyplop_teaser.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Jelly Plop gameplay video"></video></div>
+<div class="phone" style="aspect-ratio:540/1172"><video src="assets/jellyplop_teaser.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Jelly Plop gameplay video"></video></div>
 </div>
 <div class="body">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
@@ -250,7 +261,7 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding-bottom:40px;f
 <div class="game-block">
 <article class="featured teal card">
 <div class="media">
-<div class="phone"><video src="assets/yarnfox_teaser.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Yarn Fox gameplay video"></video></div>
+<div class="phone" style="aspect-ratio:540/1126"><video src="assets/yarnfox_teaser.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Yarn Fox gameplay video"></video></div>
 </div>
 <div class="body">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
@@ -271,6 +282,7 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding-bottom:40px;f
 <div class="wide-shot card"><img src="assets/yarnfox_showcase.jpg" alt="Yarn Fox screenshots" loading="lazy"></div>
 </div>
 
+<!-- FENNEC PUZZLE HUB: LIVE VERSION (re-enable when it goes live on Google Play, delete the testing card below)
 <div class="game-block">
 <article class="featured orange card">
 <div class="media">
@@ -293,6 +305,25 @@ footer{text-align:center;font-weight:700;color:var(--soft);padding-bottom:40px;f
 </div>
 </article>
 <div class="wide-shot card"><img src="assets/fennecpuzzlehub_showcase.jpg" alt="Fennec Puzzle Hub screenshots" loading="lazy"></div>
+</div>
+-->
+
+<div class="duo">
+<article class="game orange card">
+<div class="shot"><img src="assets/fennecpuzzlehub_showcase.jpg" alt="Fennec Puzzle Hub screenshots" loading="lazy"></div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<span class="pill" style="background:#FFF0C7">IN TESTING</span>
+<span class="meta">Logic puzzle hub · Unity 6</span>
+</div>
+<h3 class="display">Fennec Puzzle Hub</h3>
+<p class="lead">A cozy hub of logic puzzles. It started as Fox Queens (one sleepy fox per row, column and color) and is growing into a collection with Mini Sudoku and more puzzle types.</p>
+<div class="list"><ul>
+<li>Fox Queens and Mini Sudoku in one app, built to add new puzzle types with every update</li>
+<li>Daily puzzle with calendar and streak tracking, daily gifts and quests</li>
+<li>Stars, reward chests, profile with records and badges</li>
+<li>Hints, undo, day and night mode, offline play</li>
+</ul></div>
+</article>
 </div>
 </section>
 
